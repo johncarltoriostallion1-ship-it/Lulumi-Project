@@ -874,3 +874,21 @@ header{view-transition-name:site-header}
 .fm-card img{aspect-ratio:4/5;object-position:center 22%}
 @media (max-width:900px){.founder-media{max-width:360px}}
 .fm-card img{height:auto;aspect-ratio:auto;object-fit:cover}
+
+/* ===== Company card (replaces founder photo) ===== */
+.co-media{max-width:440px}
+.co-card{position:relative;z-index:1;aspect-ratio:4/5;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:38px;
+  background:radial-gradient(120% 70% at 50% 100%,rgba(111,208,250,.55),transparent 60%),linear-gradient(160deg,#0A72D1 0%,#062B5E 62%,#041D40 100%);
+  box-shadow:0 40px 80px -30px rgba(6,43,94,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.co-caustics{position:absolute;inset:0;background:url("caustics.png") center/360px repeat;opacity:.16;mix-blend-mode:screen;animation:coDrift 18s linear infinite}
+@keyframes coDrift{to{background-position:360px 180px}}
+.co-halo{position:absolute;left:50%;top:56%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(111,208,250,.18) 45%,transparent 70%);filter:blur(6px)}
+.co-logo{position:relative;width:128px;height:auto;opacity:.95}
+.co-bottle{position:relative;height:72%;width:auto;margin-top:20px;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35));animation:coFloat 6s ease-in-out infinite}
+@keyframes coFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+.co-floor{position:absolute;bottom:6%;left:50%;width:46%;height:16px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(3px)}
+.company .founder-copy h2 em{font-size:.92em}
+@media (prefers-reduced-motion:reduce){.co-caustics,.co-bottle{animation:none}}
+@media (max-width:900px){.co-media{max-width:340px}.co-card{padding-top:28px}.co-logo{width:108px}}
+.co-bottle{height:76%}
+@media (max-width:900px){.founder-eye{letter-spacing:.18em}.founder-copy h2{font-size:clamp(1.9rem,8vw,2.4rem)}}
